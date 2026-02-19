@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Script ONU - Huawei MA5680T</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Gerador de Script ONU (Huawei MA5680T)</h1>
+      <p class="subtitle">
+        Geração em lote com separação por etapa: <code>ont add</code>, <code>ont port native-vlan</code> e <code>service-port</code>.
+      </p>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="generator">Gerador em Lote</button>
+        <button class="tab" data-tab="ai">Aba IA (captura de seriais)</button>
+      </div>
+
+      <section id="generator" class="tab-panel active">
+        <section class="grid">
+          <label>Frame
+            <input id="frame" type="number" min="0" value="0" />
+          </label>
+          <label>Slot
+            <input id="slot" type="number" min="0" value="0" required />
+          </label>
+          <label>PON
+            <input id="pon" type="number" min="0" value="0" required />
+          </label>
+          <label>ONU ID inicial
+            <input id="ontIdStart" type="number" min="0" value="1" required />
+          </label>
+          <label>Line Profile ID
+            <input id="lineProfile" type="number" min="0" value="10" />
+          </label>
+          <label>Service Profile ID
+            <input id="srvProfile" type="number" min="0" value="10" />
+          </label>
+          <label>VLAN
+            <input id="vlan" type="number" min="1" max="4094" value="100" required />
+          </label>
+          <label>Gemport
+            <input id="gemport" type="number" min="1" value="1" required />
+          </label>
+          <label>Service-Port ID inicial
+            <input id="servicePortStart" type="number" min="1" value="1000" required />
+          </label>
+          <label>Descrição base (opcional)
+            <input id="description" type="text" placeholder="CLIENTE" />
+          </label>
+        </section>
+
+        <label class="block-label">Seriais em lote (1 por linha)
+          <textarea id="serialBatch" rows="8" placeholder="48575443A1B2C3D4&#10;48575443A1B2C3D5"></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="generateBtn">Gerar scripts por etapa</button>
+          <button id="copyAllBtn" class="secondary">Copiar tudo</button>
+        </div>
+
+        <h3>1) ONT ADD</h3>
+        <textarea id="outputAdd" rows="8" readonly placeholder="Comandos ont add..."></textarea>
+
+        <h3>2) ONT PORT NATIVE-VLAN</h3>
+        <textarea id="outputNative" rows="8" readonly placeholder="Comandos ont port native-vlan..."></textarea>
+
+        <h3>3) SERVICE-PORT</h3>
+        <textarea id="outputService" rows="8" readonly placeholder="Comandos service-port..."></textarea>
+      </section>
+
+      <section id="ai" class="tab-panel">
+        <p class="subtitle">
+          Envie um arquivo <code>.xlsx</code> para extrair automaticamente os seriais detectados nas células.
+        </p>
+        <div class="ai-box">
+          <input id="xlsxFile" type="file" accept=".xlsx,.xls" />
+          <button id="extractBtn">Extrair seriais do XLSX</button>
+        </div>
+
+        <label class="block-label">Seriais extraídos
+          <textarea id="extractedSerials" rows="10" readonly placeholder="Os seriais extraídos aparecerão aqui..."></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="useExtractedBtn">Usar seriais no Gerador em Lote</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
